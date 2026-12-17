@@ -60,7 +60,12 @@ void display_hal_init(void) {
     esp_lcd_dsi_bus_config_t bus_config = {};
     bus_config.bus_id = 0;
     bus_config.num_data_lanes = LCD_MIPI_DSI_LANE_NUM;
-    bus_config.phy_clk_src = MIPI_DSI_PHY_CLK_SRC_DEFAULT;
+    // The PHY PLL reference clock source depends on silicon: the legacy
+    // default (PLL_F20M) only exists on ESP32-P4 < v3.0, and the driver
+    // abort()s on v3.x chips if it is passed. v3.x uses XTAL.
+    bus_config.phy_clk_src = (ESP.getChipRevision() >= 300)
+        ? (mipi_dsi_phy_clock_source_t)MIPI_DSI_PHY_PLLREF_CLK_SRC_DEFAULT
+        : (mipi_dsi_phy_clock_source_t)MIPI_DSI_PHY_CLK_SRC_DEFAULT;
     bus_config.lane_bit_rate_mbps = LCD_MIPI_DSI_LANE_BITRATE_MBPS;
     if (esp_lcd_new_dsi_bus(&bus_config, &dsi_bus) != ESP_OK) {
         Serial.println("DSI bus init failed");
