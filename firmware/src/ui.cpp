@@ -895,7 +895,7 @@ static void build_ticker_panel(lv_obj_t* parent) {
     // Page dots — parented to the panel, not the fading box, so they stay put
     // while the card behind them crossfades. Positioned in layout_ticker_dots()
     // once the live card count is known.
-    for (int i = 0; i < 1 + MAX_QUOTES; i++) {
+    for (int i = 0; i < TICKER_MAX_CARDS; i++) {
         lv_obj_t* dot = lv_obj_create(ticker_panel);
         lv_obj_set_size(dot, 10, 10);
         lv_obj_set_style_radius(dot, LV_RADIUS_CIRCLE, 0);
@@ -914,7 +914,7 @@ static void build_ticker_panel(lv_obj_t* parent) {
 static void layout_ticker_dots(int count, int active) {
     const int16_t d = 10, gap = 10;
     const int16_t total = count * d + (count - 1) * gap;
-    for (int i = 0; i < 1 + MAX_QUOTES; i++) {
+    for (int i = 0; i < TICKER_MAX_CARDS; i++) {
         if (!ticker_dots[i]) continue;
         if (i >= count || count < 2) {
             lv_obj_add_flag(ticker_dots[i], LV_OBJ_FLAG_HIDDEN);

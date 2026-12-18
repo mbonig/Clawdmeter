@@ -38,7 +38,7 @@ clock = off
 # have no spare space and ignore this). The panel cycles through the clock and
 # each symbol every 6 seconds, showing the last price and the percent change
 # against the previous close.
-#   - Comma-separated; up to 3 symbols. Anything Yahoo Finance can price works
+#   - Comma-separated; up to 6 symbols. Anything Yahoo Finance can price works
 #     (stocks, ETFs, indices like ^GSPC, crypto pairs like BTC-USD).
 #   - `spacex` is accepted as an alias for SPCX (Space Exploration Technologies
 #     Corp. on NasdaqGS). The device displays the real symbol it priced, SPCX.

@@ -4,7 +4,7 @@
 // Market quotes for the center rotator (see ui.cpp). The daemon pre-formats the
 // price string so currency/precision decisions stay host-side; only the percent
 // change comes across as a number, because the firmware colors it by sign.
-#define MAX_QUOTES 3
+#define MAX_QUOTES 6
 
 struct QuoteData {
     char  sym[10];    // ticker as it should be displayed, e.g. "AMZN"

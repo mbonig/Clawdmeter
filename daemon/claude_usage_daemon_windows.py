@@ -68,7 +68,7 @@ API_BODY = {
 QUOTE_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=1d"
 QUOTE_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 QUOTE_TTL = 300
-MAX_TICKERS = 3
+MAX_TICKERS = 6
 # Convenience aliases for company names that aren't their ticker (SpaceX listed
 # on NasdaqGS as SPCX in June 2026). The device always shows the real symbol
 # that was priced, never the alias it was typed as.

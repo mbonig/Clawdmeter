@@ -66,9 +66,9 @@ QUOTE_HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
 # Prices refresh on their own clock, not the API poll's: a desk ornament doesn't
 # need tick-by-tick quotes, and this keeps us to ~12 requests/hour per symbol.
 QUOTE_TTL = 300
-# The device renders at most 3 cards' worth of quotes, and the whole JSON payload
+# The device renders at most 6 cards' worth of quotes, and the whole JSON payload
 # has to fit one BLE write (see MAX_QUOTES in firmware/src/data.h).
-MAX_TICKERS = 3
+MAX_TICKERS = 6
 # Convenience aliases for company names that aren't their ticker. SpaceX listed
 # on NasdaqGS as SPCX in June 2026; the device always displays the real symbol
 # that was priced, never the alias it was typed as.

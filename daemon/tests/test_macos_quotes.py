@@ -89,9 +89,9 @@ def test_tickers_resolves_spacex_alias_and_dedupes(tmp_path, monkeypatch):
 
 def test_tickers_capped_at_max(tmp_path, monkeypatch):
     cfg = tmp_path / "config"
-    cfg.write_text("tickers = A, B, C, D, E\n")
+    cfg.write_text("tickers = A, B, C, D, E, F, G, H\n")
     monkeypatch.setattr(mod, "CONFIG_FILE", cfg)
-    assert read_tickers_setting() == ["A", "B", "C"][:mod.MAX_TICKERS]
+    assert read_tickers_setting() == ["A", "B", "C", "D", "E", "F", "G", "H"][:mod.MAX_TICKERS]
     assert len(read_tickers_setting()) == mod.MAX_TICKERS
 
 
